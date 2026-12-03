@@ -8,7 +8,7 @@ from pathlib import Path
 
 os.environ["AMEM_EMBED_PROVIDER"] = "none"
 
-from associative_memory import consolidation_daemon, graph_engine, hook
+from associative_memory import consolidation_daemon, graph_engine, hook, indexer
 
 
 class TestAssociativeMemory(unittest.TestCase):
@@ -17,6 +17,8 @@ class TestAssociativeMemory(unittest.TestCase):
         self.db_path = Path(self.tmp.name) / "test_graph.db"
         graph_engine.DB_PATH = self.db_path
         hook.DB_PATH = self.db_path
+        hook.PREINV_CACHE_FILE = Path(self.tmp.name) / "preinv_cache.json"
+        indexer.MTIME_CACHE_PATH = Path(self.tmp.name) / "sync_mtimes.json"
         consolidation_daemon.DB_PATH = self.db_path
 
     def tearDown(self) -> None:

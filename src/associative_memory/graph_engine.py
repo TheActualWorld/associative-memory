@@ -134,7 +134,7 @@ CREATE TABLE IF NOT EXISTS embeddings (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     target_type TEXT NOT NULL,
     target_id INTEGER NOT NULL,
-    model TEXT NOT NULL DEFAULT 'gemini-embedding-001',
+    model TEXT NOT NULL DEFAULT 'gemini-embedding-2',
     dim INTEGER NOT NULL DEFAULT 768,
     vector BLOB NOT NULL,
     created_at TIMESTAMP DEFAULT (datetime('now', 'localtime')),

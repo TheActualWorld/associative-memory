@@ -3,7 +3,7 @@
   "agent_name": "assistant",
   "timezone": "",
   "embed_provider": "gemini",
-  "embed_model": "gemini-embedding-001",
+  "embed_model": "gemini-embedding-2",
   "embed_dim": 768,
   "embed_timeout_sec": 1.6,
   "ollama_url": "http://127.0.0.1:11434",

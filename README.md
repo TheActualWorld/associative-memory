@@ -35,7 +35,7 @@ pip install -e .
 
 ### 2. Configure `~/.associative-memory/config.json`
 Copy `config.example.json` to `~/.associative-memory/config.json` and ask the user which embedding provider they want:
-- **Gemini**: `"embed_provider": "gemini"`, `"embed_model": "gemini-embedding-001"` (requires `GEMINI_API_KEY` or `GOOGLE_API_KEY`)
+- **Gemini**: `"embed_provider": "gemini"`, `"embed_model": "gemini-embedding-2"` (requires `GEMINI_API_KEY` or `GOOGLE_API_KEY`)
 - **OpenAI**: `"embed_provider": "openai"`, `"embed_model": "text-embedding-3-small"` (requires `OPENAI_API_KEY`)
 - **Ollama (local)**: `"embed_provider": "ollama"`, `"embed_model": "nomic-embed-text"`
 - **Offline (zero API keys)**: `"embed_provider": "none"` (uses FTS5 BM25 + graph spreading activation)

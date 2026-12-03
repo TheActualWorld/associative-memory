@@ -74,7 +74,7 @@ class EmbeddingClient:
         try:
             if self.provider == "gemini":
                 api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
-                model = self.model or "gemini-embedding-001"
+                model = self.model or "gemini-embedding-2"
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:embedContent?key={api_key}"
                 body = {
                     "model": f"models/{model}",
@@ -128,7 +128,7 @@ class EmbeddingClient:
             with httpx.Client(**kwargs) as client:
                 if self.provider == "gemini":
                     api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY", "")
-                    model = self.model or "gemini-embedding-001"
+                    model = self.model or "gemini-embedding-2"
                     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:embedContent?key={api_key}"
                     body = {
                         "model": f"models/{model}",

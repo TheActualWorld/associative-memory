@@ -110,7 +110,7 @@ DAEMON_SOCK = (
 )
 
 EMBED_PROVIDER = get_str("embed_provider", "AMEM_EMBED_PROVIDER", "gemini").lower()
-EMBED_MODEL = get_str("embed_model", "AMEM_EMBED_MODEL", "gemini-embedding-001")
+EMBED_MODEL = get_str("embed_model", "AMEM_EMBED_MODEL", "gemini-embedding-2")
 EMBED_DIM = get_int("embed_dim", "AMEM_EMBED_DIM", 768)
 EMBED_TIMEOUT_SEC = get_float("embed_timeout_sec", "AMEM_EMBED_TIMEOUT", 1.6)
 OLLAMA_URL = get_str("ollama_url", "AMEM_OLLAMA_URL", "http://127.0.0.1:11434")
