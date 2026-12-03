@@ -6,6 +6,9 @@ Runs on a single SQLite WAL file and a lightweight RAM daemon, automatically inj
 
 > **Setup:** Give this repository URL to your AI agent and say: *"Set up this associative memory system for me."*
 
+> [!TIP]
+> **Recommended graph model:** use **`gemini-embedding-2`** as the embedding model for the graph — grab a free API key from [aistudio.google.com](https://aistudio.google.com) (`"embed_provider": "gemini"`). *(Offline FTS5 + PageRank works with zero keys too.)*
+
 ---
 
 ## Why This Instead of Another Memory MCP
