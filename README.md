@@ -1,17 +1,41 @@
 # associative-memory
 
-Hybrid vector-graph persistent associative memory for **Claude Code**, **Antigravity**, and AI coding agents.
+**100% local, zero-Docker persistent associative memory for Claude Code, Antigravity, and AI coding agents.**
+
+Unlike passive memory MCPs that wait for the model to remember to call `search_memory` (or require Docker + Postgres + cloud APIs), `associative-memory` runs on a **single SQLite WAL file + a lightweight RAM daemon** and **automatically injects relevant cross-session context** before the model even generates a token.
 
 Give this repository URL to your AI agent and tell it: **"Set up this associative memory system for me."** Everything below gives the agent exact instructions to configure it for your environment without any blind installer scripts.
 
 ---
 
-## Architecture (5 Layers)
+## Why This Instead of Another Memory MCP
+
+| | `associative-memory` | Typical Memory MCPs |
+| :--- | :--- | :--- |
+| **Infrastructure** | 1 SQLite file + Python stdlib/asyncio | Docker, Postgres/Qdrant, Node/cloud stacks |
+| **Recall Trigger** | **Automatic** (`SessionStart` / `PreInvocation` / `UserPromptSubmit`) | Passive (only works if the LLM calls a tool) |
+| **Retrieval** | Hybrid **FTS5 BM25 + Vector Cosine + 2-hop Personalized PageRank** | Flat top-k vector similarity |
+| **Forgetting** | **Ebbinghaus salience decay** + episodic consolidation | Append-only bloat |
+| **Offline Mode** | `"embed_provider": "none"` (zero API keys, FTS5 + graph) | Usually breaks without an API key |
+
+---
+
+## How It Works
+
+```text
+  Claude Code / Antigravity
+     │  (SessionStart / PreInvocation / UserPromptSubmit / Stop)
+     ▼
+  amem-hook ──► amem-daemon (Unix socket, vectors + graph in RAM)
+                    │
+                    ├──► SQLite WAL (FTS5 BM25 + Cosine + 2-hop PageRank)
+                    └──► amem-consolidate (episodic clustering + Ebbinghaus decay)
+```
 
 1. **Knowledge Graph + FTS5 + Spreading Activation** (`src/associative_memory/graph_engine.py`)
    SQLite (WAL) storing `nodes`, `edges`, `episodes`, `episodic_buffer`, `messages`, and `embeddings`. Queries combine BM25 FTS5 lexical matching, cosine vector similarity, and 2-hop Personalized PageRank spreading activation.
 2. **In-Memory Vector & Graph Daemon** (`src/associative_memory/memoryd.py` -> `amem-daemon`)
-   Async Unix-socket service caching vectors and graph adjacency in RAM for sub-50ms per-turn recall, embedding missing nodes/episodes in the background, and optionally syncing MCP `memory.jsonl`.
+   Async Unix-socket service caching vectors and graph adjacency in RAM for fast per-turn recall, embedding missing nodes/episodes in the background, and optionally syncing MCP `memory.jsonl`.
 3. **Biological Consolidation & Decay** (`src/associative_memory/consolidation_daemon.py` -> `amem-consolidate`)
    Clusters pending `episodic_buffer` turns into consolidated `episodes`, applies Ebbinghaus-style salience decay to untouched non-core nodes, and prunes stale buffer rows.
 4. **Universal Lifecycle Hook** (`src/associative_memory/hook.py` -> `amem-hook`)
