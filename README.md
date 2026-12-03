@@ -12,11 +12,16 @@ Give this repository URL to your AI agent and tell it: **"Set up this associativ
 
 | | `associative-memory` | Typical Memory MCPs |
 | :--- | :--- | :--- |
-| **Infrastructure** | 1 SQLite file + Python stdlib/asyncio | Docker, Postgres/Qdrant, Node/cloud stacks |
+| **Infrastructure** | 1 SQLite file + Python (`numpy`, `httpx`) | Docker, Postgres/Qdrant, Node/cloud stacks |
 | **Recall Trigger** | **Automatic** (`SessionStart` / `PreInvocation` / `UserPromptSubmit`) | Passive (only works if the LLM calls a tool) |
 | **Retrieval** | Hybrid **FTS5 BM25 + Vector Cosine + 2-hop Personalized PageRank** | Flat top-k vector similarity |
 | **Forgetting** | **Ebbinghaus salience decay** + episodic consolidation | Append-only bloat |
 | **Offline Mode** | `"embed_provider": "none"` (zero API keys, FTS5 + graph) | Usually breaks without an API key |
+
+**Measured footprint** (local benchmark on 500 graph nodes / 2,000 messages, 768-dim vectors):
+- **Daemon RSS**: ~57 MB (`amem-daemon`)
+- **Offline recall** (`embed_provider: "none"`, FTS5 + graph): ~5–6 ms
+- **Hybrid recall** (FTS5 + 768-dim cosine + 2-hop PageRank, local scoring): ~61 ms
 
 ---
 
@@ -30,6 +35,18 @@ Give this repository URL to your AI agent and tell it: **"Set up this associativ
                     │
                     ├──► SQLite WAL (FTS5 BM25 + Cosine + 2-hop PageRank)
                     └──► amem-consolidate (episodic clustering + Ebbinghaus decay)
+```
+
+What gets injected automatically before the model answers on a new turn:
+
+```text
+[AMBIENT ASSOCIATIVE MEMORY]
+Salient Lore & Context:
+- [architecture] auth-service: Migrated session store from Redis to SQLite WAL; keep TTL at 7d.
+- [Episode (2026-11-28 · Fixed webhook retry loop)]: Added exponential backoff + idempotency key check.
+
+Active Working Memory:
+- [2026-12-03 18:10 · user]: Remember to keep the staging port on 8081 when deploying.
 ```
 
 1. **Knowledge Graph + FTS5 + Spreading Activation** (`src/associative_memory/graph_engine.py`)
