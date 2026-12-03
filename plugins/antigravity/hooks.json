@@ -1,0 +1,16 @@
+{
+  "associative-memory": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "amem-hook"
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "amem-hook"
+      }
+    ]
+  }
+}

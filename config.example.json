@@ -1,0 +1,16 @@
+{
+  "user_name": "user",
+  "agent_name": "assistant",
+  "timezone": "",
+  "embed_provider": "gemini",
+  "embed_model": "gemini-embedding-001",
+  "embed_dim": 768,
+  "embed_timeout_sec": 1.6,
+  "ollama_url": "http://127.0.0.1:11434",
+  "mcp_memory_jsonl": "",
+  "proxy_url": "",
+  "daily_history_hours": 36,
+  "max_daily_chars": 12000,
+  "consolidation_interval_sec": 1800,
+  "sync_remotes": []
+}

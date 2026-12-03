@@ -1,0 +1,4 @@
+{
+  "name": "associative-memory",
+  "description": "Hybrid vector-graph persistent associative memory and daily cross-session continuity"
+}

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "associative-memory"
+version = "0.1.0"
+description = "Hybrid vector-graph persistent associative memory for Claude Code, Antigravity, and AI coding agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24.0",
+    "httpx>=0.25.0",
+]
+
+[project.scripts]
+amem-recall = "associative_memory.recall:main"
+amem-hook = "associative_memory.hook:main"
+amem-daemon = "associative_memory.memoryd:main"
+amem-consolidate = "associative_memory.consolidation_daemon:main"
+amem-index = "associative_memory.indexer:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

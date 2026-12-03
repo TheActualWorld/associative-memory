@@ -1,0 +1,13 @@
+[Unit]
+Description=Associative Memory Consolidation Daemon
+After=associative-memoryd.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/amem-consolidate
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
